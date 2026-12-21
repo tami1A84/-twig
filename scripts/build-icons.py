@@ -2,6 +2,7 @@
 
 元の絵（.ghost/materials/icons/*.jpg、各アプリのリポジトリのアイコンの元の絵と同じもの）から、
 白い地だけを抜いた WebP と、サイト自身のアイコンを作る。絵は描き直さず、色も変えない。
+リンクを共有したときの画像（assets/og.jpg、1200×630）は、バナー（.ghost/materials/twig-banner.jpg）から作る。
 
     python3 scripts/build-icons.py
 
@@ -53,6 +54,15 @@ def family_icon(icons: dict, size: int) -> Image.Image:
     return canvas.convert('RGB')
 
 
+def og_image() -> Image.Image:
+    """共有したときの画像：バナーを幅1200に縮め、上下を均等に切って1200×630にする。"""
+    banner = Image.open(ROOT / '.ghost' / 'materials' / 'twig-banner.jpg').convert('RGB')
+    w, h = 1200, round(banner.height * 1200 / banner.width)
+    banner = banner.resize((w, h), Image.LANCZOS)
+    top = (h - 630) // 2
+    return banner.crop((0, top, w, top + 630))
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     icons = {name: cut_out(SRC / f'{name}.jpg') for name in APPS}
@@ -63,6 +73,7 @@ def main() -> None:
     family_icon(icons, 192).save(OUT / 'twig-192.png', optimize=True)
     family_icon(icons, 512).save(OUT / 'twig-512.png', optimize=True)
     family_icon(icons, 64).resize((32, 32), Image.LANCZOS).save(ROOT / 'favicon.png', optimize=True)
+    og_image().save(ROOT / 'assets' / 'og.jpg', 'JPEG', quality=86, optimize=True, progressive=True)
 
 
 if __name__ == '__main__':

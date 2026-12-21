@@ -4,6 +4,7 @@ materials:
   - index.html
   - manifest.webmanifest
   - vercel.json
+  - assets/og.jpg
 ---
 
 ## Usage
@@ -36,6 +37,9 @@ Dynamic Type、`ui-rounded`、`light-dark()`、すりガラス、慣性スクロ
 
 ### 配信
 
+- サイトのドメインは `www.atwig.xyz`（オーナーの決定、2026-12-21）。`atwig.xyz` は `www` へ恒久的に転送する。
+- `canonical`、`og:url`、`og:image`、`sitemap.xml`、`robots.txt` の URL は、このドメインの絶対 URL で書く。
+- 共有したときの画像は `assets/og.jpg`（1200×630、バナーから `scripts/build-icons.py` で作る）。
 - JavaScriptを置かない。`vercel.json` のCSPは `script-src 'none'`。スクリプトを足すときは、CSPを先に人間に確認する。
 - `.ghost/`、`scripts/` は配信しない（`.vercelignore`）。
 
