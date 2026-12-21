@@ -1,40 +1,28 @@
 /* @twig デザイントークン。サイトのスタイルはこのカスタムプロパティだけで書く。
    色・角丸・余白・時間を直接書かない。値を変えるときはこのファイルだけを編集する。
    ライト／ダークは prefers-color-scheme で自動的に切り替わる（light-dark()）。
-   色の考え方は .ghost/foundation.color：バナーの紙と空、4つのアイコンの粘土の色。 */
+   色の考え方は .ghost/foundation.color：白と黒。粘土の色はアイコンとワードマークだけ。 */
 
 :root {
   color-scheme: light dark;
 
-  /* ── 紙と空（地）。バナーから。ヒーローの地にだけ使う ── */
-  --paper: light-dark(#FAF3E8, #15171B);         /* 紙。theme-color（ライト） */
-  --paper-deep: light-dark(#F3EAD9, #121519);
-  --sky-wash: light-dark(#D3E5EA, #10232D);       /* 紙の端に差す空 */
-  --hero-ground: linear-gradient(118deg, var(--paper) 0%, var(--paper-deep) 46%, var(--sky-wash) 100%);
-
-  /* ── 面 ─────────────────────────── */
-  --bg: light-dark(#FFFFFF, #000000);
-  --bg-alt: light-dark(#F6F3EE, #101114);        /* 交互の帯 */
-  --glass: light-dark(rgba(250, 243, 232, 0.72), rgba(21, 23, 27, 0.72));
-  --glass-fallback: light-dark(#FAF3E8, #15171B);
+  /* ── 地。白と黒で静かに。色を持つのはアイコンとワードマークだけ ── */
+  --bg: light-dark(#FFFFFF, #000000);              /* theme-color */
+  --bg-alt: light-dark(#F5F5F7, #111113);          /* タイル、共通のことの項目 */
+  --glass: light-dark(rgba(255, 255, 255, 0.76), rgba(0, 0, 0, 0.76));
+  --glass-fallback: light-dark(#FFFFFF, #000000);
   --glass-filter: saturate(180%) blur(20px);
-
-  /* ── アプリごとの洗い色。ギャラリーのタイルの地だけ。各アイコンの主の色を薄めたもの ── */
-  --wash-contact: light-dark(#DCEDF6, #17262F);  /* 手帳の水色 */
-  --wash-message: light-dark(#FBE6D6, #2C2018);  /* 吹き出しの橙 */
-  --wash-post: light-dark(#E2E7F0, #1A1F2B);     /* 切手の紺 */
-  --wash-relay: light-dark(#CFE7F3, #10293A);    /* 粘土の空色 */
+  --icon-ground: #FFFFFF;                          /* サイトのアイコン（apple-touch-icon など）の地 */
 
   /* ── 文字 ─────────────────────────── */
   --label: light-dark(#111418, #F5F5F7);          /* 紙・白・洗い色の上で14:1以上 */
-  --label-secondary: light-dark(#575E66, #A1A1AA);/* 一言。紙の上で5.8:1 */
+  --label-secondary: light-dark(#575E66, #A1A1AA);/* 一言、タグライン。--bg-alt の上で5.9:1 */
   --label-tertiary: light-dark(#8A9098, #6B6B73); /* 飾りだけ。情報は載せない */
-  --ink: light-dark(#21394C, #C9D6E6);            /* タグライン。バナーの紺の文字 */
 
-  /* ── 操作：アイコンの紺（「メッセージ」の吹き出し・「ポスト」の切手と同じ紺） ── */
-  --tint: light-dark(#2F4C7A, #9DB0D6);           /* リンク、主ボタン。白の上で8.6:1 */
-  --tint-pressed: light-dark(#233A5E, #BCCBE6);
-  --label-on-tint: light-dark(#FFFFFF, #0E1522);
+  /* ── 操作：文字と同じ黒（ダークは白）。各アプリのガイドの「白と黒」にそろえる ── */
+  --tint: light-dark(#111418, #F5F5F7);           /* リンク、主ボタン、記号の線 */
+  --tint-pressed: light-dark(#3A3A40, #C7C7CC);
+  --label-on-tint: light-dark(#FFFFFF, #111418);
   --focus-ring: var(--tint);
   --separator: light-dark(rgba(17, 20, 24, 0.12), rgba(245, 245, 247, 0.14));
 
@@ -44,8 +32,6 @@
   --mark-w: light-dark(#3F658E, #8DB0DB);
   --mark-i: light-dark(#7DB4CC, #9FD0E4);
   --mark-g: light-dark(#C4705A, #E09079);
-  --mark-relief: 0 0.02em 0 light-dark(rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.6)),
-                 0 0.06em 0.12em light-dark(rgba(80, 56, 30, 0.16), rgba(0, 0, 0, 0.5));
 
   /* ── 文字。基準サイズは Dynamic Type（-apple-system-body）に従う。px で書かない ── */
   --font-ui: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
@@ -87,7 +73,7 @@
   --focus-offset: 3px;
   --nav-height: 48px;
   --icon-hero: clamp(3.5rem, 19vw, 8.5rem);    /* ヒーローの4つのアイコン（狭い画面では列に合わせて縮む） */
-  --icon-tile: clamp(7rem, 34vw, 10rem);       /* タイルのアイコン */
+  --icon-tile: clamp(8rem, 40vw, 11rem);       /* タイルのアイコン */
   --icon-nav: 22px;
   --glyph: 28px;                               /* 共通の項目の線の記号 */
   --glyph-stroke: 1.75;

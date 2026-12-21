@@ -14,9 +14,9 @@ materials:
 
 - 表記は「@twig」。小文字、@を省かない、間にスペースを入れない。文中でも同じ。
 - 書体は `--font-rounded`、太さ800。文字ごとの色は `--mark-at`・`--mark-t`・`--mark-w`・`--mark-i`・`--mark-g`。
-- ヒーローのワードマークは `--text-mark`、上部のバーは `--text-mark-nav`。浮き彫りの影（`--mark-relief`）はヒーローだけ。
+- ヒーローのワードマークは `--text-mark`、上部のバーは `--text-mark-nav`。影や浮き彫りを付けない（粘土の質感はアイコンだけ）。
 - 読み上げは「@twig」1語にする（`aria-label="@twig"`、色分けの `span` は `aria-hidden`）。
-- タグライン「ノスターは広大だわ」は、ワードマークの下に `--text-tagline` と `--ink` で1行。句点を付けない。
+- タグライン「ノスターは広大だわ」は、ワードマークの下に `--text-tagline` と `--label-secondary` で1行。句点を付けない。
 - バナー（`twig-banner.jpg`）は、そのまま1枚の絵として使う。切り抜いたり、文字を足したりしない。
 
 ## Never

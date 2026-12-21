@@ -17,7 +17,7 @@ SRC = ROOT / '.ghost' / 'materials' / 'icons'
 OUT = ROOT / 'assets' / 'icons'
 APPS = ['contact', 'message', 'post', 'relay']  # 並び順は foundation.family
 SIZES = [256, 512]
-PAPER = (250, 243, 232)  # tokens.css の --paper
+GROUND = (255, 255, 255)  # tokens.css の --icon-ground
 
 
 def cut_out(path: Path) -> Image.Image:
@@ -42,8 +42,8 @@ def cut_out(path: Path) -> Image.Image:
 
 
 def family_icon(icons: dict, size: int) -> Image.Image:
-    """サイトのアイコン：4つのアイコンを2×2に並べる。地は紙の色（透過しない。角丸はOSが付ける）。"""
-    canvas = Image.new('RGBA', (size, size), PAPER + (255,))
+    """サイトのアイコン：4つのアイコンを2×2に並べる。地は白（透過しない。角丸はOSが付ける）。"""
+    canvas = Image.new('RGBA', (size, size), GROUND + (255,))
     cell = size // 2
     pad = round(size * 0.02)
     for i, name in enumerate(APPS):

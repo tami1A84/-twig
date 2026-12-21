@@ -17,7 +17,7 @@ Dynamic Type、`ui-rounded`、`light-dark()`、すりガラス、慣性スクロ
 ### head
 
 - ビューポートは `width=device-width, initial-scale=1, viewport-fit=cover`。拡大を禁止しない（Obligation）。
-- `theme-color` はライトとダークで2つ（`--paper` の値）。`color-scheme` は `light dark`。
+- `theme-color` はライトとダークで2つ（`--bg` の値）。`color-scheme` は `light dark`。
 - `format-detection` で電話番号の自動リンクを止める。`apple-mobile-web-app-title` は「@twig」。
 - `apple-touch-icon.png`（180px）と `favicon.png`（32px）は `scripts/build-icons.py` で作る。
 

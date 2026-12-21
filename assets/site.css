@@ -104,23 +104,22 @@ a:focus-visible {
   .nav__links { display: flex; }
 }
 
-/* ── ヒーロー：バナーの紙と空 ─────────────────── */
+/* ── ヒーロー：白い地に、ワードマークと4つのアイコン ─────────── */
 .hero {
   display: grid;
   justify-items: center;
   gap: var(--gap-md);
   padding: var(--gap-2xl) var(--inset);
-  background: var(--hero-ground);
+  background: var(--bg);
   text-align: center;
 }
 .hero__mark {
   font: var(--text-mark);
   letter-spacing: var(--mark-tracking-hero);
-  text-shadow: var(--mark-relief);
 }
 .hero__tagline {
   font: var(--text-tagline);
-  color: var(--ink);
+  color: var(--label-secondary);
 }
 .hero__apps {
   display: grid;
@@ -187,13 +186,10 @@ a:focus-visible {
   gap: var(--gap-sm);
   padding: var(--gap-xl) var(--gap-lg) var(--gap-lg);
   border-radius: var(--radius-tile);
+  background: var(--bg-alt);
   scroll-snap-align: start;
   scroll-margin-top: calc(var(--nav-height) + var(--gap-lg));
 }
-.tile--contact { background: var(--wash-contact); }
-.tile--message { background: var(--wash-message); }
-.tile--post { background: var(--wash-post); }
-.tile--relay { background: var(--wash-relay); }
 
 .tile__icon {
   width: var(--icon-tile);
@@ -240,7 +236,7 @@ a:focus-visible {
 /* ── 共通の作法 ───────────────────────────── */
 .shared {
   padding-block: var(--gap-2xl);
-  background: var(--bg-alt);
+  background: var(--bg);
   content-visibility: auto;
   contain-intrinsic-size: auto 36rem;
 }
@@ -259,7 +255,7 @@ a:focus-visible {
   gap: var(--gap-xs);
   padding: var(--gap-lg);
   border-radius: var(--radius-feature);
-  background: var(--bg);
+  background: var(--bg-alt);
 }
 .glyph {
   width: var(--glyph);
