@@ -1,0 +1,308 @@
+/* @twig のサイト。値はすべて tokens.css の役割名から読む（.ghost/checks/tokens-only）。 */
+
+/* ── 土台 ───────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font: -apple-system-body;          /* iPhone の文字サイズ（Dynamic Type）に従う */
+  font-family: var(--font-ui);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-height) + env(safe-area-inset-top, 0px));
+  background: var(--bg);
+  color: var(--label);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  line-break: strict;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+a {
+  color: var(--tint);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+a:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-focus);
+}
+
+/* ── ワードマーク「@twig」 ───────────────────── */
+.mark { letter-spacing: var(--mark-tracking); white-space: nowrap; }
+.mark__at { color: var(--mark-at); }
+.mark__t { color: var(--mark-t); }
+.mark__w { color: var(--mark-w); }
+.mark__i { color: var(--mark-i); }
+.mark__g { color: var(--mark-g); }
+
+/* ── 上部のバー（浮かぶのはここだけ。すりガラス） ─────────── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--glass-fallback);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .nav {
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+  }
+}
+/* Safari 26：スクロールし始めたら、バーの下に線を出す（状態が変わった証拠としての動き） */
+@supports (animation-timeline: scroll()) {
+  .nav {
+    animation: nav-edge linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 var(--nav-height);
+  }
+  @keyframes nav-edge {
+    from { box-shadow: 0 0.5px 0 transparent; }
+    to { box-shadow: 0 0.5px 0 var(--separator); }
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .nav { box-shadow: 0 0.5px 0 var(--separator); }
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-lg);
+  max-width: var(--content-max);
+  height: var(--nav-height);
+  margin-inline: auto;
+  padding-inline: var(--inset);
+}
+.nav__mark { font: var(--text-mark-nav); }
+.nav__links { display: none; gap: var(--gap-xl); }
+.nav__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit-min);
+  font: var(--text-nav);
+  color: var(--label);
+  opacity: 0.8;
+}
+.nav__links a:active { opacity: 0.5; }
+@media (min-width: 600px) {
+  .nav__links { display: flex; }
+}
+
+/* ── ヒーロー：バナーの紙と空 ─────────────────── */
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: var(--gap-md);
+  padding: var(--gap-2xl) var(--inset);
+  background: var(--hero-ground);
+  text-align: center;
+}
+.hero__mark {
+  font: var(--text-mark);
+  letter-spacing: var(--mark-tracking-hero);
+  text-shadow: var(--mark-relief);
+}
+.hero__tagline {
+  font: var(--text-tagline);
+  color: var(--ink);
+}
+.hero__apps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, var(--icon-hero)));
+  width: 100%;
+  justify-content: center;
+  gap: var(--gap-hero-icons);
+  margin-top: var(--gap-xl);
+}
+.hero__apps a {
+  display: grid;
+  justify-items: center;
+  gap: var(--gap-xs);
+  color: var(--label);
+  font: var(--text-icon-label);
+  white-space: nowrap;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.hero__apps a:active { transform: scale(var(--press-scale)); }
+.hero__apps img { width: 100%; }
+
+/* ── 帯の見出し ───────────────────────────── */
+.section-title {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--inset);
+  font: var(--text-section);
+  text-wrap: balance;
+}
+
+/* ── アプリのギャラリー（狭い画面は横にスナップ、広い画面は4列） ───── */
+.apps { padding-block: var(--gap-2xl); }
+
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--tile-width);
+  gap: var(--gap-lg);
+  margin-top: var(--gap-xl);
+  padding-inline: var(--inset);
+  padding-bottom: var(--gap-md);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--inset);
+  scrollbar-width: none;
+}
+.gallery::-webkit-scrollbar { display: none; }
+
+@media (min-width: 1068px) {
+  .gallery {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: var(--content-max);
+    margin-inline: auto;
+    overflow: visible;
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-sm);
+  padding: var(--gap-xl) var(--gap-lg) var(--gap-lg);
+  border-radius: var(--radius-tile);
+  scroll-snap-align: start;
+  scroll-margin-top: calc(var(--nav-height) + var(--gap-lg));
+}
+.tile--contact { background: var(--wash-contact); }
+.tile--message { background: var(--wash-message); }
+.tile--post { background: var(--wash-post); }
+.tile--relay { background: var(--wash-relay); }
+
+.tile__icon {
+  width: var(--icon-tile);
+  align-self: center;
+  margin-bottom: var(--gap-lg);
+}
+.tile__name { font: var(--text-app); }
+.tile__line {
+  flex: 1;
+  font: var(--text-line);
+  color: var(--label-secondary);
+  text-wrap: pretty;
+}
+.tile__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-lg);
+  margin-top: var(--gap-md);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--button-min);
+  min-height: var(--hit-min);
+  padding-inline: var(--gap-lg);
+  border-radius: var(--radius-control);
+  background: var(--tint);
+  color: var(--label-on-tint);
+  font: var(--text-button);
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.button:active { background: var(--tint-pressed); transform: scale(var(--press-scale)); }
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit-min);
+  font: var(--text-button);
+}
+.link:active { opacity: 0.5; }
+
+/* ── 共通の作法 ───────────────────────────── */
+.shared {
+  padding-block: var(--gap-2xl);
+  background: var(--bg-alt);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 36rem;
+}
+.features {
+  display: grid;
+  gap: var(--gap-lg);
+  max-width: var(--content-max);
+  margin: var(--gap-xl) auto 0;
+  padding-inline: var(--inset);
+}
+@media (min-width: 734px) {
+  .features { grid-template-columns: repeat(3, 1fr); }
+}
+.feature {
+  display: grid;
+  gap: var(--gap-xs);
+  padding: var(--gap-lg);
+  border-radius: var(--radius-feature);
+  background: var(--bg);
+}
+.glyph {
+  width: var(--glyph);
+  height: var(--glyph);
+  margin-bottom: var(--gap-sm);
+  fill: none;
+  stroke: var(--tint);
+  stroke-width: var(--glyph-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.feature__name { font: var(--text-feature); }
+.feature__line { font: var(--text-body); color: var(--label-secondary); }
+
+/* ── フッター ───────────────────────────── */
+.footer {
+  padding-block: var(--gap-xl) calc(var(--gap-xl) + env(safe-area-inset-bottom, 0px));
+  background: var(--bg-alt);
+  border-top: 0.5px solid var(--separator);
+  font: var(--text-label);
+  color: var(--label-secondary);
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--gap-md);
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--inset);
+}
+.footer__links { display: flex; flex-wrap: wrap; gap: var(--gap-xs) var(--gap-lg); }
+.footer__links a { color: var(--label-secondary); }
+.footer__links a:active { opacity: 0.5; }
+
+/* ── 動きを減らす設定 ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .hero__apps a:active, .button:active { transform: none; }
+}
+
+/* ── コントラストを上げる設定 ──────────────────── */
+@media (prefers-contrast: more) {
+  .tile__line, .feature__line, .footer, .footer__links a { color: var(--label); }
+  .nav__links a { opacity: 1; }
+}
