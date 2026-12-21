@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>@twig</title>
+  <meta name="description" content="ノスターは広大だわ。連絡先、メッセージ、ポスト、リレー。">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-title" content="@twig">
+  <meta property="og:title" content="@twig">
+  <meta property="og:description" content="ノスターは広大だわ">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="nav__mark mark" href="#top" aria-label="@twig"><span aria-hidden="true"><span class="mark__at">@</span><span class="mark__t">t</span><span class="mark__w">w</span><span class="mark__i">i</span><span class="mark__g">g</span></span></a>
+      <nav aria-label="アプリ">
+        <ul class="nav__links">
+          <li><a href="#contact">連絡先</a></li>
+          <li><a href="#message">メッセージ</a></li>
+          <li><a href="#post">ポスト</a></li>
+          <li><a href="#relay">リレー</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="hero__mark mark" aria-label="@twig"><span aria-hidden="true"><span class="mark__at">@</span><span class="mark__t">t</span><span class="mark__w">w</span><span class="mark__i">i</span><span class="mark__g">g</span></span></h1>
+      <p class="hero__tagline">ノスターは広大だわ</p>
+      <ul class="hero__apps">
+        <li><a href="#contact"><img src="assets/icons/contact-256.webp" srcset="assets/icons/contact-256.webp 256w, assets/icons/contact-512.webp 512w" sizes="(min-width: 734px) 136px, 19vw" width="256" height="256" alt="" fetchpriority="high" decoding="async"><span>連絡先</span></a></li>
+        <li><a href="#message"><img src="assets/icons/message-256.webp" srcset="assets/icons/message-256.webp 256w, assets/icons/message-512.webp 512w" sizes="(min-width: 734px) 136px, 19vw" width="256" height="256" alt="" fetchpriority="high" decoding="async"><span>メッセージ</span></a></li>
+        <li><a href="#post"><img src="assets/icons/post-256.webp" srcset="assets/icons/post-256.webp 256w, assets/icons/post-512.webp 512w" sizes="(min-width: 734px) 136px, 19vw" width="256" height="256" alt="" fetchpriority="high" decoding="async"><span>ポスト</span></a></li>
+        <li><a href="#relay"><img src="assets/icons/relay-256.webp" srcset="assets/icons/relay-256.webp 256w, assets/icons/relay-512.webp 512w" sizes="(min-width: 734px) 136px, 19vw" width="256" height="256" alt="" fetchpriority="high" decoding="async"><span>リレー</span></a></li>
+      </ul>
+    </section>
+
+    <section class="apps" aria-labelledby="apps-title">
+      <h2 id="apps-title" class="section-title">つながる。話す。受け取る。整える。</h2>
+      <ul class="gallery">
+        <li class="tile tile--contact" id="contact">
+          <img class="tile__icon" src="assets/icons/contact-512.webp" srcset="assets/icons/contact-256.webp 256w, assets/icons/contact-512.webp 512w" sizes="10rem" width="512" height="512" alt="" loading="lazy" decoding="async">
+          <h3 class="tile__name">連絡先</h3>
+          <p class="tile__line">つながっている人を、ひとまとめに。</p>
+          <p class="tile__actions"><a class="button" href="https://www.ncontacts.xyz/" aria-label="連絡先を開く">開く</a><a class="link" href="https://github.com/tami1A84/contact" aria-label="連絡先のソース">ソース</a></p>
+        </li>
+        <li class="tile tile--message" id="message">
+          <img class="tile__icon" src="assets/icons/message-512.webp" srcset="assets/icons/message-256.webp 256w, assets/icons/message-512.webp 512w" sizes="10rem" width="512" height="512" alt="" loading="lazy" decoding="async">
+          <h3 class="tile__name">メッセージ</h3>
+          <p class="tile__line">会話は、暗号化して届ける。</p>
+          <p class="tile__actions"><a class="button" href="https://message-eosin-nine.vercel.app/" aria-label="メッセージを開く">開く</a><a class="link" href="https://github.com/tami1A84/message" aria-label="メッセージのソース">ソース</a></p>
+        </li>
+        <li class="tile tile--post" id="post">
+          <img class="tile__icon" src="assets/icons/post-512.webp" srcset="assets/icons/post-256.webp 256w, assets/icons/post-512.webp 512w" sizes="10rem" width="512" height="512" alt="" loading="lazy" decoding="async">
+          <h3 class="tile__name">ポスト</h3>
+          <p class="tile__line">届いた投稿を、手紙のように読む。</p>
+          <p class="tile__actions"><a class="button" href="https://www.npost.xyz/" aria-label="ポストを開く">開く</a><a class="link" href="https://github.com/tami1A84/post" aria-label="ポストのソース">ソース</a></p>
+        </li>
+        <li class="tile tile--relay" id="relay">
+          <img class="tile__icon" src="assets/icons/relay-512.webp" srcset="assets/icons/relay-256.webp 256w, assets/icons/relay-512.webp 512w" sizes="10rem" width="512" height="512" alt="" loading="lazy" decoding="async">
+          <h3 class="tile__name">リレー</h3>
+          <p class="tile__line">自分のリレーを、ひと目で整える。</p>
+          <p class="tile__actions"><a class="button" href="https://relay-beta-one-20.vercel.app/" aria-label="リレーを開く">開く</a><a class="link" href="https://github.com/tami1A84/relay" aria-label="リレーのソース">ソース</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="shared" aria-labelledby="shared-title">
+      <h2 id="shared-title" class="section-title">どれも、同じしくみで。</h2>
+      <ul class="features">
+        <li class="feature">
+          <svg class="glyph" viewBox="0 0 28 28" aria-hidden="true"><circle cx="9" cy="14" r="5"/><path d="M14 14h11M21 14v4M25 14v3"/></svg>
+          <h3 class="feature__name">パスキー</h3>
+          <p class="feature__line">Face IDで、すぐにはじめられる。</p>
+        </li>
+        <li class="feature">
+          <svg class="glyph" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="6"/><path d="M14 9.5v9M9.5 14h9"/></svg>
+          <h3 class="feature__name">ホーム画面に追加</h3>
+          <p class="feature__line">Safariから追加して、アプリのように。</p>
+        </li>
+        <li class="feature">
+          <svg class="glyph" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 8l-6 6 6 6M18 8l6 6-6 6"/></svg>
+          <h3 class="feature__name">パブリックドメイン</h3>
+          <p class="feature__line">コードはすべてパブリックドメイン。</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <ul class="footer__links">
+        <li><a href="https://github.com/tami1A84/contact">連絡先</a></li>
+        <li><a href="https://github.com/tami1A84/message">メッセージ</a></li>
+        <li><a href="https://github.com/tami1A84/post">ポスト</a></li>
+        <li><a href="https://github.com/tami1A84/relay">リレー</a></li>
+        <li><a href="https://github.com/tami1A84/-twig">@twig</a></li>
+      </ul>
+      <p>The Unlicense</p>
+    </div>
+  </footer>
+</body>
+</html>

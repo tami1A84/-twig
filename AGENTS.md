@@ -1,0 +1,21 @@
+# AGENTS.md
+
+@twig は、Nostrの4つのアプリ（連絡先・メッセージ・ポスト・リレー）をひとつの家族として見せるサイトと、そのブランドガイドです。
+HTMLとCSSだけの静的なサイトで、ビルドの段階はありません。
+
+## デザインとブランド
+
+ページ、文言、画像を作る前に、必ず ghost のガイドを読んでください。
+
+```sh
+npx @design-intelligence/ghost gather "<これからやること>"
+npx @design-intelligence/ghost pull <当てはまるID…>
+```
+
+- トークンの出どころは `assets/tokens.css` だけです。色・角丸・余白・時間を直接書かないでください。
+- アプリのアイコンは `.ghost/materials/icons/` の元の絵から `python3 scripts/build-icons.py` で書き出します。描き直さないでください。
+- アプリの中の画面のことは、各アプリのリポジトリの `.ghost/` が決めます。このリポジトリのガイドで上書きしないでください。
+- 変更したら `npx @design-intelligence/ghost validate` と
+  `npx @design-intelligence/ghost review --base "$(git merge-base origin/main HEAD)"` を実行してください。
+- 説明文は置きません。アプリごとに名前と一言だけです。
+- アプリのリンク先、アプリについての約束、新しいアプリやページの追加は、実装する前に人間に確認してください。

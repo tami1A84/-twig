@@ -1,0 +1,89 @@
+/* @twig デザイントークン。サイトのスタイルはこのカスタムプロパティだけで書く。
+   色・角丸・余白・時間を直接書かない。値を変えるときはこのファイルだけを編集する。
+   ライト／ダークは prefers-color-scheme で自動的に切り替わる（light-dark()）。
+   色の考え方は .ghost/foundation.color：白と黒。粘土の色はアイコンとワードマークだけ。 */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── 地。白と黒で静かに。色を持つのはアイコンとワードマークだけ ── */
+  --bg: light-dark(#FFFFFF, #000000);              /* theme-color */
+  --bg-alt: light-dark(#F5F5F7, #111113);          /* タイル、共通のことの項目 */
+  --glass: light-dark(rgba(255, 255, 255, 0.76), rgba(0, 0, 0, 0.76));
+  --glass-fallback: light-dark(#FFFFFF, #000000);
+  --glass-filter: saturate(180%) blur(20px);
+  --icon-ground: #FFFFFF;                          /* サイトのアイコン（apple-touch-icon など）の地 */
+
+  /* ── 文字 ─────────────────────────── */
+  --label: light-dark(#111418, #F5F5F7);          /* 紙・白・洗い色の上で14:1以上 */
+  --label-secondary: light-dark(#575E66, #A1A1AA);/* 一言、タグライン。--bg-alt の上で5.9:1 */
+  --label-tertiary: light-dark(#8A9098, #6B6B73); /* 飾りだけ。情報は載せない */
+
+  /* ── 操作：文字と同じ黒（ダークは白）。各アプリのガイドの「白と黒」にそろえる ── */
+  --tint: light-dark(#111418, #F5F5F7);           /* リンク、主ボタン、記号の線 */
+  --tint-pressed: light-dark(#3A3A40, #C7C7CC);
+  --label-on-tint: light-dark(#FFFFFF, #111418);
+  --focus-ring: var(--tint);
+  --separator: light-dark(rgba(17, 20, 24, 0.12), rgba(245, 245, 247, 0.14));
+
+  /* ── ワードマーク「@twig」の文字ごとの粘土の色（バナーから）。ワードマークにだけ使う ── */
+  --mark-at: light-dark(#5E9EA0, #7FC0C1);
+  --mark-t: light-dark(#D2924F, #E8AE6E);
+  --mark-w: light-dark(#3F658E, #8DB0DB);
+  --mark-i: light-dark(#7DB4CC, #9FD0E4);
+  --mark-g: light-dark(#C4705A, #E09079);
+
+  /* ── 文字。基準サイズは Dynamic Type（-apple-system-body）に従う。px で書かない ── */
+  --font-ui: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", system-ui, sans-serif;
+  --text-mark: 800 clamp(3.75rem, 17vw, 8.5rem)/1 var(--font-rounded);   /* ヒーローのワードマーク */
+  --text-mark-nav: 800 1.3125rem/1 var(--font-rounded);                   /* 上部のバーのワードマーク */
+  --text-tagline: 700 clamp(1.125rem, 4.4vw, 1.625rem)/1.3 var(--font-ui);
+  --text-section: 700 clamp(1.75rem, 6vw, 3rem)/1.12 var(--font-ui);      /* 帯の見出し */
+  --text-app: 700 1.5rem/1.2 var(--font-ui);                              /* タイルのアプリ名 */
+  --text-line: 400 1.0625rem/1.45 var(--font-ui);                         /* タイルの一言 */
+  --text-feature: 600 1.0625rem/1.3 var(--font-ui);                       /* 共通の項目名 */
+  --text-body: 400 0.9375rem/1.45 var(--font-ui);
+  --text-nav: 400 0.8125rem/1 var(--font-ui);
+  --text-button: 600 0.9375rem/1 var(--font-ui);
+  --text-icon-label: 500 0.8125rem/1.2 var(--font-ui);                    /* ホーム画面のようなアイコン名 */
+  --text-label: 400 0.75rem/1.4 var(--font-ui);                           /* フッター */
+
+  /* ── 余白 ───────────────────────────── */
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap-md: 12px;
+  --gap-lg: 20px;
+  --gap-xl: 32px;
+  --gap-2xl: clamp(56px, 11vw, 112px);   /* 帯の上下 */
+  --gap-hero-icons: clamp(10px, 4vw, 40px); /* ヒーローの4つのアイコンの間 */
+  --inset: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --content-max: 1068px;                 /* 本文の最大幅（Appleのページと同じ考え方の1段組み） */
+
+  /* ── 角丸 ─────────────────────────────── */
+  --radius-control: 9999px;  /* ボタン、カプセル */
+  --radius-tile: 28px;       /* ギャラリーのタイル */
+  --radius-feature: 20px;
+  --radius-focus: 6px;       /* フォーカスの輪 */
+
+  /* ── サイズ ───────────────────────────── */
+  --hit-min: 44px;
+  --button-min: 5em;         /* 「開く」の最小幅 */
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --nav-height: 48px;
+  --icon-hero: clamp(3.5rem, 19vw, 8.5rem);    /* ヒーローの4つのアイコン（狭い画面では列に合わせて縮む） */
+  --icon-tile: clamp(8rem, 40vw, 11rem);       /* タイルのアイコン */
+  --icon-nav: 22px;
+  --glyph: 28px;                               /* 共通の項目の線の記号 */
+  --glyph-stroke: 1.75;
+  --tile-width: min(82vw, 21rem);
+
+  /* ── モーション ───────────────────────────── */
+  --dur-fast: 120ms;
+  --dur-normal: 260ms;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --press-scale: 0.97;
+  --mark-tracking: -0.02em;
+  --mark-tracking-hero: -0.03em;
+}
