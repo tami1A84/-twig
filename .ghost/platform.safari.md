@@ -25,7 +25,7 @@ Dynamic Type、`ui-rounded`、`light-dark()`、すりガラス、慣性スクロ
 ### 画像
 
 - アイコンは WebP（透明の地）。`width`・`height` を書いて、読み込み中にずれないようにする。
-- ヒーローの4つは `fetchpriority="high"`、それより下は `loading="lazy"`。どれも `decoding="async"`。
+- ヒーローの上の段の4つは `fetchpriority="high"`、下の段の4つは優先なし、それより下は `loading="lazy"`。どれも `decoding="async"`。
 
 ### CSS
 

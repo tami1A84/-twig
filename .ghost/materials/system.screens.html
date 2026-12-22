@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>@twig 8つのアプリの共通の部品</title>
+<link rel="stylesheet" href="system-tokens.css">
+<style>
+html { font: -apple-system-body; font-family: var(--font-ui); background: var(--bg-plain); color: var(--label); -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding: var(--gap-xl) var(--inset-page) calc(var(--gap-xl) + var(--safe-bottom)); }
+h1 { font: var(--text-title-1); margin: 0 0 var(--gap-xs); }
+h2 { font: var(--text-title-3); margin: var(--gap-xl) 0 var(--gap-md); }
+.lead { font: var(--text-subhead); color: var(--label-secondary); margin: 0; }
+.apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--gap-xl) var(--gap-lg); }
+.app { margin: 0; display: grid; gap: var(--gap-sm); }
+.app figcaption { display: flex; align-items: center; gap: var(--gap-sm); font: var(--text-headline); }
+.app figcaption img { border-radius: var(--radius-app-icon); }
+.phone { position: relative; height: 420px; overflow: hidden; border-radius: 34px; background: var(--bg-plain); box-shadow: 0 0 0 0.5px var(--separator), 0 8px 24px rgba(0,0,0,.08); }
+svg { width: var(--icon); height: var(--icon); fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+.bar, .dock { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: var(--gap-sm) var(--gap-md); z-index: 1; }
+.bar { top: 0; background: var(--glass-fill); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: 0 0.5px 0 var(--separator); }
+.bar__title { font: var(--text-title); }
+.circle { display: inline-grid; place-items: center; width: var(--nav-button); height: var(--nav-button); border-radius: var(--radius-control); background: var(--glass-fill); box-shadow: var(--glass-edge), var(--glass-shadow); color: var(--tint); }
+.circle--dock { width: var(--dock-button); height: var(--dock-button); }
+.me { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--avatar-fallback-bg); color: var(--avatar-fallback-fg); font: var(--text-headline); margin-inline: 5px; }
+.dock { bottom: 0; gap: var(--gap-sm); padding-bottom: var(--gap-md); }
+.search { flex: 1; display: flex; align-items: center; gap: var(--gap-sm); height: var(--search-bar); padding-inline: var(--gap-lg); border-radius: var(--radius-control); background: var(--glass-fill); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge), var(--glass-shadow); color: var(--label-secondary); font: var(--text-body); }
+.content { position: absolute; inset: 60px 0 0; overflow: hidden; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list--grouped { margin: 0 var(--gap-md); background: var(--surface); border-radius: var(--radius-surface); box-shadow: 0 0 0 0.5px var(--separator); }
+.group-label { font: var(--text-group-label); color: var(--label-secondary); margin: var(--gap-sm) var(--gap-xl) var(--gap-xs); }
+.row { display: flex; align-items: center; gap: var(--gap-md); min-height: var(--row-min); padding: var(--gap-sm) var(--gap-lg); position: relative; }
+.row + .row::before { content: ""; position: absolute; top: 0; left: calc(var(--gap-lg) + 40px + var(--gap-md)); right: 0; border-top: 0.5px solid var(--separator); }
+.avatar, .day, .tiles { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--avatar-fallback-bg); color: var(--avatar-fallback-fg); font: var(--text-headline); }
+.day { border-radius: 12px; background: var(--fill-quiet); color: var(--label); }
+.tiles { border-radius: 10px; background: none; grid-template-columns: 1fr 1fr; gap: 3px; }
+.tiles i { width: 18px; height: 18px; border-radius: 50%; background: var(--fill-quiet); }
+.status { flex: none; width: 10px; height: 10px; margin: 0 15px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--label-tertiary); }
+.status--ok { background: var(--app-mark); box-shadow: none; }
+.row__text { flex: 1; min-width: 0; display: grid; }
+.row__main { font: var(--text-headline); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row__sub { font: var(--text-subhead); color: var(--label-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row__sub--mono { font: var(--text-mono-small); }
+.row__end { display: grid; justify-items: end; gap: var(--gap-xs); }
+.row__time { font: var(--text-label); color: var(--label-secondary); white-space: nowrap; }
+.dot { width: var(--unread-dot); height: var(--unread-dot); border-radius: 50%; background: var(--app-mark); }
+.chev { color: var(--label-tertiary); font: var(--text-headline); }
+.row__end:has(.chev) { display: flex; align-items: center; gap: var(--gap-sm); }
+.grid { list-style: none; margin: 0; padding: 2px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.grid li { aspect-ratio: 1; background: var(--fill-quiet); }
+.sheet-demo { position: relative; max-width: 300px; height: 360px; overflow: hidden; border-radius: 34px; background: var(--scrim); box-shadow: 0 0 0 0.5px var(--separator); }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; top: 40px; background: var(--bg-grouped); border-radius: var(--radius-surface) var(--radius-surface) 0 0; padding: var(--gap-sm) var(--gap-md); }
+.sheet__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--gap-lg); }
+.cap { display: inline-flex; align-items: center; height: var(--nav-button); padding-inline: var(--gap-lg); border-radius: var(--radius-control); background: var(--tint); color: var(--label-on-tint); font: var(--text-headline); }
+.field { display: flex; justify-content: space-between; min-height: var(--row-min); align-items: center; padding-inline: var(--gap-lg); font: var(--text-body); }
+.field span:last-child { color: var(--label-secondary); }
+.field + .field { box-shadow: inset 0 0.5px 0 var(--separator); }
+.scale { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-sm); }
+.scale li { display: flex; align-items: baseline; gap: var(--gap-lg); }
+.scale code { font: var(--text-mono-small); color: var(--label-secondary); min-width: 11em; }
+.marks { display: flex; flex-wrap: wrap; gap: var(--gap-md); list-style: none; padding: 0; margin: 0; }
+.marks li { display: flex; align-items: center; gap: var(--gap-sm); font: var(--text-subhead); padding: var(--gap-sm) var(--gap-md); border-radius: var(--radius-control); background: var(--fill-quiet); }
+.marks .dot { flex: none; }
+</style>
+</head>
+<body>
+<h1>8つのアプリの共通の部品</h1>
+<p class="lead">同じバー、同じ行、同じドック、同じ文字。違うのはアイコンと、印の色と、中身だけ。</p>
+<h2>ルートの画面</h2>
+<div class="apps">
+<figure class="app">
+  <div class="phone">
+    <div class="bar"><span class="me">N</span><span class="bar__title">連絡先</span><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></span></div>
+    <div class="content"><ul class="list"><li class="row"><span class="avatar">は</span><span class="row__text"><span class="row__main">はるか</span><span class="row__sub row__sub--mono">npub1q3x…8xk2</span></span><span class="row__end"></span></li><li class="row"><span class="avatar">け</span><span class="row__text"><span class="row__main">けんた</span><span class="row__sub row__sub--mono">npub1z9a…k2pd</span></span><span class="row__end"></span></li><li class="row"><span class="avatar">み</span><span class="row__text"><span class="row__main">みお</span><span class="row__sub row__sub--mono">npub1h7c…w0ra</span></span><span class="row__end"></span></li></ul></div>
+    <div class="dock"><span class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>検索</span></span><span class="circle circle--dock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+  </div>
+  <figcaption><img src="../../assets/icons/contact-256.webp" alt="" width="40" height="40"><span>連絡先</span></figcaption>
+</figure>
+<figure class="app" style="--app-mark: light-dark(#D25B1C, #F08A45)">
+  <div class="phone">
+    <div class="bar"><span class="me">N</span><span class="bar__title">メッセージ</span><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></span></div>
+    <div class="content"><ul class="list"><li class="row"><span class="avatar">は</span><span class="row__text"><span class="row__main">はるか</span><span class="row__sub">明日の時間、決めた？</span></span><span class="row__end"><span class=row__time>9:05</span><span class=dot></span></span></li><li class="row"><span class="avatar">け</span><span class="row__text"><span class="row__main">けんた</span><span class="row__sub">写真ありがとう</span></span><span class="row__end"><span class=row__time>昨日</span></span></li><li class="row"><span class="avatar">み</span><span class="row__text"><span class="row__main">みお</span><span class="row__sub">了解です</span></span><span class="row__end"><span class=row__time>月曜日</span></span></li></ul></div>
+    <div class="dock"><span class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>検索</span></span><span class="circle circle--dock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+  </div>
+  <figcaption><img src="../../assets/icons/message-256.webp" alt="" width="40" height="40"><span>メッセージ</span></figcaption>
+</figure>
+<figure class="app" style="--app-mark: light-dark(#D25B1C, #F08A45)">
+  <div class="phone">
+    <div class="bar"><span class="me">N</span><span class="bar__title">受信</span><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></span></div>
+    <div class="content"><ul class="list"><li class="row"><span class="avatar">け</span><span class="row__text"><span class="row__main">けんた</span><span class="row__sub">今日の空がきれいだった</span></span><span class="row__end"><span class=row__time>9:41</span><span class=dot></span></span></li><li class="row"><span class="avatar">み</span><span class="row__text"><span class="row__main">みお</span><span class="row__sub">新しい本を読みはじめた</span></span><span class="row__end"><span class=row__time>昨日</span><span class=dot></span></span></li><li class="row"><span class="avatar">は</span><span class="row__text"><span class="row__main">はるか</span><span class="row__sub">おはようございます</span></span><span class="row__end"><span class=row__time>2026/12/01</span></span></li></ul></div>
+    <div class="dock"><span class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>検索</span></span><span class="circle circle--dock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+  </div>
+  <figcaption><img src="../../assets/icons/post-256.webp" alt="" width="40" height="40"><span>ポスト</span></figcaption>
+</figure>
+<figure class="app" style="--app-mark: light-dark(#1F6E99, #7CC4EA)">
+  <div class="phone">
+    <div class="bar"><span class="me">N</span><span class="bar__title">リレー</span><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></span></div>
+    <div class="content"><ul class="list"><li class="row"><span class="status status--ok"></span><span class="row__text"><span class="row__main">wss://yabu.me</span><span class="row__sub">応答あり</span></span><span class="row__end"></span></li><li class="row"><span class="status status--ok"></span><span class="row__text"><span class="row__main">wss://directory.yabu.me</span><span class="row__sub">応答あり</span></span><span class="row__end"></span></li><li class="row"><span class="status"></span><span class="row__text"><span class="row__main">wss://purplepag.es</span><span class="row__sub">応答なし</span></span><span class="row__end"></span></li></ul></div>
+    <div class="dock"><span class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>検索</span></span><span class="circle circle--dock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+  </div>
+  <figcaption><img src="../../assets/icons/relay-256.webp" alt="" width="40" height="40"><span>リレー</span></figcaption>
+</figure>
+<figure class="app" style="--app-mark: light-dark(#C4503F, #F07D6C)">
+  <div class="phone">
+    <div class="bar"><span class="me">N</span><span class="bar__title">12月</span><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></span></div>
+    <div class="content"><ul class="list"><li class="row"><span class="day">22</span><span class="row__text"><span class="row__main">打ち合わせ</span><span class="row__sub">10:00〜11:00</span></span><span class="row__end"><span class=row__time>今日</span><span class=dot></span></span></li><li class="row"><span class="day">24</span><span class="row__text"><span class="row__main">はるかと夕食</span><span class="row__sub">19:00〜</span></span><span class="row__end"><span class=row__time>水曜日</span></span></li><li class="row"><span class="day">27</span><span class="row__text"><span class="row__main">忘年会</span><span class="row__sub">19:00〜</span></span><span class="row__end"><span class=row__time>土曜日</span></span></li></ul></div>
+    <div class="dock"><span class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>検索</span></span><span class="circle circle--dock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+  </div>
+  <figcaption><img src="../../assets/icons/calendar-256.webp" alt="" width="40" height="40"><span>カレンダー</span></figcaption>
+</figure>
+<figure class="app">
+  <div class="phone">
+    <div class="bar"><span class="me">N</span><span class="bar__title">写真</span><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></span></div>
+    <div class="content"><ul class="grid"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></div>
+    <div class="dock"><span class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>検索</span></span><span class="circle circle--dock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+  </div>
+  <figcaption><img src="../../assets/icons/photos-256.webp" alt="" width="40" height="40"><span>写真</span></figcaption>
+</figure>
+<figure class="app" style="--app-mark: light-dark(#A35B51, #E8A196)">
+  <div class="phone">
+    <div class="bar"><span class="me">N</span><span class="bar__title">招待状</span><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></span></div>
+    <div class="content"><ul class="list"><li class="row"><span class="avatar">忘</span><span class="row__text"><span class="row__main">忘年会</span><span class="row__sub">12月27日 19:00</span></span><span class="row__end"><span class=row__time>返事待ち</span><span class=dot></span></span></li><li class="row"><span class="avatar">新</span><span class="row__text"><span class="row__main">新年会</span><span class="row__sub">1月10日 18:00</span></span><span class="row__end"><span class=row__time>参加</span></span></li><li class="row"><span class="avatar">誕</span><span class="row__text"><span class="row__main">みおの誕生日</span><span class="row__sub">1月18日 12:00</span></span><span class="row__end"><span class=row__time>参加</span></span></li></ul></div>
+    <div class="dock"><span class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>検索</span></span><span class="circle circle--dock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+  </div>
+  <figcaption><img src="../../assets/icons/invitation-256.webp" alt="" width="40" height="40"><span>招待状</span></figcaption>
+</figure>
+<figure class="app" style="--app-mark: light-dark(#9C7410, #F2D06B)">
+  <div class="phone">
+    <div class="bar"><span class="me">N</span><span class="bar__title">絵文字</span><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></span></div>
+    <div class="content"><p class="group-label">セット</p><ul class="list list--grouped"><li class="row"><span class="tiles"><i></i><i></i><i></i><i></i></span><span class="row__text"><span class="row__main">いつもの</span><span class="row__sub">12個</span></span><span class="row__end"><span class=dot></span><span class="chev">›</span></span></li><li class="row"><span class="tiles"><i></i><i></i><i></i><i></i></span><span class="row__text"><span class="row__main">ねこ</span><span class="row__sub">8個</span></span><span class="row__end"><span class="chev">›</span></span></li><li class="row"><span class="tiles"><i></i><i></i><i></i><i></i></span><span class="row__text"><span class="row__main">あいさつ</span><span class="row__sub">20個</span></span><span class="row__end"><span class="chev">›</span></span></li></ul></div>
+    <div class="dock"><span class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>検索</span></span><span class="circle circle--dock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+  </div>
+  <figcaption><img src="../../assets/icons/emoji-256.webp" alt="" width="40" height="40"><span>絵文字</span></figcaption>
+</figure>
+</div>
+<h2>アプリの色（印にだけ使う）</h2>
+<ul class="marks"><li><span class="dot"></span>連絡先</li><li style=--app-mark:light-dark(#D25B1C,#F08A45)><span class="dot"></span>メッセージ</li><li style=--app-mark:light-dark(#D25B1C,#F08A45)><span class="dot"></span>ポスト</li><li style=--app-mark:light-dark(#1F6E99,#7CC4EA)><span class="dot"></span>リレー</li><li style=--app-mark:light-dark(#C4503F,#F07D6C)><span class="dot"></span>カレンダー</li><li><span class="dot"></span>写真</li><li style=--app-mark:light-dark(#A35B51,#E8A196)><span class="dot"></span>招待状</li><li style=--app-mark:light-dark(#9C7410,#F2D06B)><span class="dot"></span>絵文字</li></ul>
+<h2>シート</h2>
+<div class="sheet-demo"><div class="sheet"><div class="sheet__head"><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="bar__title">新規の予定</span><span class="cap">作成</span></div>
+<div class="list--grouped"><div class="field"><span>タイトル</span><span>忘年会</span></div><div class="field"><span>開始</span><span>12月27日 19:00</span></div><div class="field"><span>終了</span><span>21:00</span></div></div></div></div>
+<h2>文字の段</h2>
+<ul class="scale"><li><code>--text-large-title</code><span style="font: var(--text-large-title)">カレンダー</span></li><li><code>--text-title-1</code><span style="font: var(--text-title-1)">はるか</span></li><li><code>--text-title-2</code><span style="font: var(--text-title-2)">12月</span></li><li><code>--text-title-3</code><span style="font: var(--text-title-3)">受信ボックス</span></li><li><code>--text-title</code><span style="font: var(--text-title)">招待状</span></li><li><code>--text-headline</code><span style="font: var(--text-headline)">忘年会</span></li><li><code>--text-body</code><span style="font: var(--text-body)">12月27日に集まりましょう</span></li><li><code>--text-subhead</code><span style="font: var(--text-subhead)">19:00〜 渋谷</span></li><li><code>--text-label</code><span style="font: var(--text-label)">9:05</span></li><li><code>--text-group-label</code><span style="font: var(--text-group-label)">セット</span></li><li><code>--text-mono</code><span style="font: var(--text-mono)">npub1q3x…8xk2</span></li></ul>
+</body>
+</html>

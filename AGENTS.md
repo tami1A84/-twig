@@ -1,6 +1,7 @@
 # AGENTS.md
 
-@twig は、Nostrの4つのアプリ（連絡先・メッセージ・ポスト・リレー）をひとつの家族として見せるサイトと、そのブランドガイドです。
+@twig は、Nostrの8つのアプリ（連絡先・メッセージ・ポスト・リレー・カレンダー・写真・招待状・絵文字）をひとつの家族として見せるサイトと、そのブランドガイドです。
+カレンダー・写真・招待状・絵文字は、まだアプリがありません（サイトでは「これから」）。
 HTMLとCSSだけの静的なサイトで、ビルドの段階はありません。
 
 ## デザインとブランド
@@ -15,8 +16,10 @@ npx @design-intelligence/ghost pull <当てはまるID…>
 - トークンの出どころは `assets/tokens.css` だけです。色・角丸・余白・時間を直接書かないでください。
 - アプリのアイコンは `.ghost/materials/icons/` の元の絵から `python3 scripts/build-icons.py` で書き出します。描き直さないでください。
 - アプリの中の画面のことは、各アプリのリポジトリの `.ghost/` が決めます。このリポジトリのガイドで上書きしないでください。
+  例外は、8つで同じにする見た目と操作感（`.ghost/foundation.system.md` と `.ghost/materials/system-tokens.css`）。ここが出どころで、各アプリに同じ文で写します。
 - 変更したら `npx @design-intelligence/ghost validate` と
   `npx @design-intelligence/ghost review --base "$(git merge-base origin/main HEAD)"` を実行してください。
 - 説明文は置きません。アプリごとに名前と一言だけです。
 - アプリのリンク先、アプリについての約束、新しいアプリやページの追加は、実装する前に人間に確認してください。
-- 4つのアプリで共通にする部品と決まりは、各アプリのリポジトリの `.ghost/foundation.family.md`（4つに同じ文）にある。このリポジトリの `.ghost/foundation.family.md` は、家族として外に見せる場面だけを決める。
+- アプリで共通にする部品と決まり（鍵、サインイン、人の表し方、時刻、言葉、リレー）は、各アプリのリポジトリの `.ghost/foundation.family.md`（同じ文）にある。このリポジトリの `.ghost/foundation.family.md` は、家族として外に見せる場面だけを決める。
+- 新しいアプリのリポジトリを作る前、アプリのリポジトリに `foundation.system` を写す前は、人間に確認してください。
