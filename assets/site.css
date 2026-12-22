@@ -150,8 +150,9 @@ a:focus-visible {
   text-wrap: balance;
 }
 
-/* ── アプリのギャラリー（はじめの4つとあとの4つを、それぞれ1列ずつ。狭い画面は横にスナップ、広い画面は4列）。「これから」の帯も同じ形 ───── */
+/* ── アプリのギャラリー（はじめの4つとあとの4つを、それぞれの見出しと1列ずつ。狭い画面は横にスナップ、広い画面は4列）。「これから」の帯も同じ形 ───── */
 .apps { padding-block: var(--gap-2xl); }
+.apps + .apps { padding-top: 0; }  /* はじめの4つの帯のすぐ下に、あとの4つの帯 */
 .apps--next { content-visibility: auto; contain-intrinsic-size: auto 36rem; }
 
 .gallery {
@@ -169,7 +170,6 @@ a:focus-visible {
   scrollbar-width: none;
 }
 .gallery::-webkit-scrollbar { display: none; }
-.gallery + .gallery { margin-top: var(--gap-lg); }
 
 @media (min-width: 1068px) {
   .gallery {
