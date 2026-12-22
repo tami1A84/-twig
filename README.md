@@ -8,6 +8,10 @@
 | メッセージ | [tami1A84/message](https://github.com/tami1A84/message) |
 | ポスト | [tami1A84/post](https://github.com/tami1A84/post) |
 | リレー | [tami1A84/relay](https://github.com/tami1A84/relay) |
+| カレンダー | 準備中 |
+| 写真 | 準備中 |
+| 招待状 | 準備中 |
+| 絵文字 | 準備中 |
 
 ## サイト
 
@@ -23,6 +27,7 @@ python3 scripts/build-icons.py  # アイコンを書き出し直す（Pillow と
 ## ブランドガイド
 
 `.ghost/` にあります（[ghost](https://github.com/block/ghost)）。AGENTS.md を参照してください。
+新しい4つのアプリを家族に入れるときの決まりは `.ghost/foundation.newapps.md` です。
 
 ## ライセンス
 

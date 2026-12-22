@@ -3,6 +3,7 @@ for: 「@twig」のワードマークとタグライン「ノスターは広大�
 materials:
   - assets/tokens.css
   - .ghost/materials/twig-banner.jpg
+  - .ghost/materials/twig-banner-2.jpg
 ---
 
 ## Usage
@@ -17,7 +18,8 @@ materials:
 - ヒーローのワードマークは `--text-mark`、上部のバーは `--text-mark-nav`。影や浮き彫りを付けない（粘土の質感はアイコンだけ）。
 - 読み上げは「@twig」1語にする（`aria-label="@twig"`、色分けの `span` は `aria-hidden`）。
 - タグライン「ノスターは広大だわ」は、ワードマークの下に `--text-tagline` と `--label-secondary` で1行。句点を付けない。
-- バナー（`twig-banner.jpg`）は、そのまま1枚の絵として使う。切り抜いたり、文字を足したりしない。
+- バナーは2枚：はじめの4つ（`twig-banner.jpg`）と、これからの4つ（`twig-banner-2.jpg`）。どちらも、そのまま1枚の絵として使う。切り抜いたり、文字を足したりしない。
+- 例外は、リンクを共有したときの画像（`assets/og.jpg`）だけ。1枚目のバナーの紙の地とワードマークに、8つのアイコンを4つずつ2段に並べて作る（`scripts/build-icons.py`）。
 
 ## Never
 

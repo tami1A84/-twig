@@ -104,7 +104,7 @@ a:focus-visible {
   .nav__links { display: flex; }
 }
 
-/* ── ヒーロー：白い地に、ワードマークと4つのアイコン ─────────── */
+/* ── ヒーロー：白い地に、ワードマークと8つのアイコン（4つずつ2段） ─────────── */
 .hero {
   display: grid;
   justify-items: center;
@@ -126,7 +126,7 @@ a:focus-visible {
   grid-template-columns: repeat(4, minmax(0, var(--icon-hero)));
   width: 100%;
   justify-content: center;
-  gap: var(--gap-hero-icons);
+  gap: var(--gap-lg) var(--gap-hero-icons);
   margin-top: var(--gap-xl);
 }
 .hero__apps a {
@@ -150,8 +150,9 @@ a:focus-visible {
   text-wrap: balance;
 }
 
-/* ── アプリのギャラリー（狭い画面は横にスナップ、広い画面は4列） ───── */
+/* ── アプリのギャラリー（狭い画面は横にスナップ、広い画面は4列）。「これから」の帯も同じ形 ───── */
 .apps { padding-block: var(--gap-2xl); }
+.apps--next { content-visibility: auto; contain-intrinsic-size: auto 36rem; }
 
 .gallery {
   display: grid;
@@ -224,6 +225,14 @@ a:focus-visible {
   transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 .button:active { background: var(--tint-pressed); transform: scale(var(--press-scale)); }
+
+.tile__status {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit-min);
+  font: var(--text-button);
+  color: var(--label-secondary);
+}
 
 .link {
   display: inline-flex;
@@ -299,6 +308,6 @@ a:focus-visible {
 
 /* ── コントラストを上げる設定 ──────────────────── */
 @media (prefers-contrast: more) {
-  .tile__line, .feature__line, .footer, .footer__links a { color: var(--label); }
+  .tile__line, .tile__status, .feature__line, .footer, .footer__links a { color: var(--label); }
   .nav__links a { opacity: 1; }
 }
