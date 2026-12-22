@@ -19,3 +19,4 @@ npx @design-intelligence/ghost pull <当てはまるID…>
   `npx @design-intelligence/ghost review --base "$(git merge-base origin/main HEAD)"` を実行してください。
 - 説明文は置きません。アプリごとに名前と一言だけです。
 - アプリのリンク先、アプリについての約束、新しいアプリやページの追加は、実装する前に人間に確認してください。
+- 4つのアプリで共通にする部品と決まりは、各アプリのリポジトリの `.ghost/foundation.family.md`（4つに同じ文）にある。このリポジトリの `.ghost/foundation.family.md` は、家族として外に見せる場面だけを決める。
