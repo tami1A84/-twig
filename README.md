@@ -8,7 +8,7 @@
 | メッセージ | [tami1A84/message](https://github.com/tami1A84/message) |
 | ポスト | [tami1A84/post](https://github.com/tami1A84/post) |
 | リレー | [tami1A84/relay](https://github.com/tami1A84/relay) |
-| カレンダー | 準備中 |
+| カレンダー | [tami1A84/calendar](https://github.com/tami1A84/calendar) |
 | 写真 | 準備中 |
 | 招待状 | 準備中 |
 | 絵文字 | 準備中 |
