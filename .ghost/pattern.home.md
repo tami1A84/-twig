@@ -14,11 +14,12 @@ Appleの「アプリ」のページの流れを、8つのアプリに合わせ�
 
 ## Rules
 
-- 帯は上から：上部のバー、ヒーロー、ギャラリー「つながる。話す。受け取る。整える。」、共通のこと「どれも、同じしくみで。」、これから「これから。」、フッター。
+- 帯は上から：上部のバー、ヒーロー、ギャラリー「つながる。話す。受け取る。整える。」（はじめの4つ）、そのすぐ下にギャラリー「並べる。しまう。招く。つくる。」（あとの4つ）、共通のこと「どれも、同じしくみで。」、フッター。まだ開けないアプリがあるときだけ、共通のことの下に「これから。」の帯を置く。
 - 「これから」の帯は、ギャラリーと同じタイル。主ボタンの代わりに「準備中」（`--label-secondary`）。共通のことの帯より下に置き、「どれも」が開けるアプリだけを指すようにする。
 - ヒーローのアイコンは、ページ内のそのアプリのタイル（`#contact` など）へのリンク。
+- ギャラリーは2つ：はじめの4つ（連絡先・メッセージ・ポスト・リレー）と、その下にあとの4つ（カレンダー・写真・招待状・絵文字）。見出しもそれぞれに付ける。1つのギャラリーや1つの見出しに8つをまとめない（オーナーの指示、2026-12-22）。
 - タイルの `id` は `contact`・`message`・`post`・`relay`・`calendar`・`photos`・`invitation`・`emoji`。「これから」の帯は `id="next"`。
-- 上部のバーのリンクは、開ける4つの名前と「これから」。
+- 上部のバーのリンクは、開けるアプリの名前（あれば「これから」も）。
 - 共通のことの項目は、記号（線の絵、`--tint`）、名前、一言の3つだけ。
 - フッターは、あるリポジトリへのリンクと「The Unlicense」だけ。
 
@@ -30,7 +31,7 @@ Appleの「アプリ」のページの流れを、8つのアプリに合わせ�
 ## Skeleton
 
 ```html
-<header class="nav"><!-- ワードマーク（小）／4つの名前と「これから」のリンク --></header>
+<header class="nav"><!-- ワードマーク（小）／8つの名前のリンク --></header>
 <main id="top">
   <section class="hero"><!-- h1 ワードマーク／タグライン／8つのアイコンと名前 --></section>
   <section class="apps">
@@ -40,13 +41,13 @@ Appleの「アプリ」のページの流れを、8つのアプリに合わせ�
       <!-- message, post, relay の順 -->
     </ul>
   </section>
+  <section class="apps">
+    <h2 class="section-title">並べる。しまう。招く。つくる。</h2>
+    <ul class="gallery"><!-- calendar, photos, invitation, emoji の順 --></ul>
+  </section>
   <section class="shared">
     <h2 class="section-title">どれも、同じしくみで。</h2>
     <ul class="features"><!-- 記号／h3 名前／一言 ×3まで --></ul>
-  </section>
-  <section class="apps apps--next" id="next">
-    <h2 class="section-title">これから。</h2>
-    <ul class="gallery"><!-- calendar, photos, invitation, emoji：アイコン／h3 名前／一言／準備中 --></ul>
   </section>
 </main>
 <footer class="footer"><!-- リポジトリへのリンク／The Unlicense --></footer>
