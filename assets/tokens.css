@@ -12,7 +12,6 @@
   --glass: light-dark(rgba(255, 255, 255, 0.76), rgba(0, 0, 0, 0.76));
   --glass-fallback: light-dark(#FFFFFF, #000000);
   --glass-filter: saturate(180%) blur(20px);
-  --icon-ground: #FFFFFF;                          /* サイトのアイコン（apple-touch-icon など）の地 */
 
   /* ── 文字 ─────────────────────────── */
   --label: light-dark(#111418, #F5F5F7);          /* 紙・白・洗い色の上で14:1以上 */
