@@ -19,9 +19,10 @@ SRC = ROOT / '.ghost' / 'materials' / 'icons'
 OUT = ROOT / 'assets' / 'icons'
 APPS = ['contact', 'message', 'post', 'relay',
         'calendar', 'photos', 'invitation', 'emoji']  # 並び順は foundation.family
-SITE_ICON_APPS = APPS[:4]  # サイト自身のアイコンは、はじめの4つを2×2に（foundation.icons）
+SITE_ICON = ROOT / '.ghost' / 'materials' / 'twig-icon.jpg'  # サイト自身のアイコンの元の絵（粘土の小枝、foundation.icons）
+SITE_ICON_TILE = (280, 280, 744, 744)   # 元の絵（1024×1024）の中の、粘土の板の内側。角丸はOSが付ける
+SITE_ICON_SMALL = (300, 300, 724, 724)  # ファビコン用。小さくても枝が読めるよう、板の縁を落とす
 SIZES = [256, 512]
-GROUND = (255, 255, 255)  # tokens.css の --icon-ground
 
 
 def cut_out(path: Path) -> Image.Image:
@@ -45,16 +46,19 @@ def cut_out(path: Path) -> Image.Image:
     return Image.fromarray(np.dstack([rgb, alpha * 255]).astype(np.uint8), 'RGBA')
 
 
-def family_icon(icons: dict, size: int) -> Image.Image:
-    """サイトのアイコン：はじめの4つのアイコンを2×2に並べる。地は白（透過しない。角丸はOSが付ける）。"""
-    canvas = Image.new('RGBA', (size, size), GROUND + (255,))
-    cell = size // 2
-    pad = round(size * 0.02)
-    for i, name in enumerate(SITE_ICON_APPS):
-        im = icons[name].resize((cell + 2 * pad, cell + 2 * pad), Image.LANCZOS)
-        x, y = (i % 2) * cell - pad, (i // 2) * cell - pad
-        canvas.alpha_composite(im, (x, y))
-    return canvas.convert('RGB')
+def site_icon(size: int) -> Image.Image:
+    """サイトのアイコン：粘土の小枝の板の内側を正方形に切る。透過しない（角丸はOSが付ける）。"""
+    return Image.open(SITE_ICON).convert('RGB').crop(SITE_ICON_TILE).resize((size, size), Image.LANCZOS)
+
+
+def favicon(size: int) -> Image.Image:
+    """タブのアイコン：板の縁を落として枝を大きくし、角を丸く透かす（タブには角丸が付かないため）。"""
+    big = size * 8
+    im = Image.open(SITE_ICON).convert('RGB').crop(SITE_ICON_SMALL).resize((big, big), Image.LANCZOS).convert('RGBA')
+    mask = Image.new('L', (big, big), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, big - 1, big - 1), radius=round(big * 0.22), fill=255)
+    im.putalpha(mask)
+    return im.resize((size, size), Image.LANCZOS)
 
 
 def og_image(icons: dict) -> Image.Image:
@@ -86,10 +90,10 @@ def main() -> None:
     for name, im in icons.items():
         for s in SIZES:
             im.resize((s, s), Image.LANCZOS).save(OUT / f'{name}-{s}.webp', 'WEBP', quality=88, method=6)
-    family_icon(icons, 180).save(ROOT / 'apple-touch-icon.png', optimize=True)
-    family_icon(icons, 192).save(OUT / 'twig-192.png', optimize=True)
-    family_icon(icons, 512).save(OUT / 'twig-512.png', optimize=True)
-    family_icon(icons, 64).resize((32, 32), Image.LANCZOS).save(ROOT / 'favicon.png', optimize=True)
+    site_icon(180).save(ROOT / 'apple-touch-icon.png', optimize=True)
+    site_icon(192).save(OUT / 'twig-192.png', optimize=True)
+    site_icon(512).save(OUT / 'twig-512.png', optimize=True)
+    favicon(32).save(ROOT / 'favicon.png', optimize=True)
     og_image(icons).save(ROOT / 'assets' / 'og.jpg', 'JPEG', quality=86, optimize=True, progressive=True)
 
 
