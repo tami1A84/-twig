@@ -150,7 +150,7 @@ a:focus-visible {
   text-wrap: balance;
 }
 
-/* ── アプリのギャラリー（狭い画面は横にスナップ、広い画面は4列か5列）。「これから」の帯も同じ形 ───── */
+/* ── アプリのギャラリー（狭い画面は横にスナップ、広い画面は4列で2段）。「これから」の帯も同じ形 ───── */
 .apps { padding-block: var(--gap-2xl); }
 .apps--next { content-visibility: auto; contain-intrinsic-size: auto 36rem; }
 
@@ -177,10 +177,6 @@ a:focus-visible {
     max-width: var(--content-max);
     margin-inline: auto;
     overflow: visible;
-  }
-  /* 開けるアプリが5つになったら、1行に5つ並べる（同じ大きさ、同じ順） */
-  .gallery:has(> .tile:nth-child(5)) {
-    grid-template-columns: repeat(5, 1fr);
   }
 }
 

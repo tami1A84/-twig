@@ -9,9 +9,9 @@
 | ポスト | [tami1A84/post](https://github.com/tami1A84/post) |
 | リレー | [tami1A84/relay](https://github.com/tami1A84/relay) |
 | カレンダー | [tami1A84/calendar](https://github.com/tami1A84/calendar) |
-| 写真 | 準備中 |
-| 招待状 | 準備中 |
-| 絵文字 | 準備中 |
+| 写真 | [tami1A84/photo](https://github.com/tami1A84/photo) |
+| 招待状 | [tami1A84/invitation](https://github.com/tami1A84/invitation) |
+| 絵文字 | [tami1A84/emoji](https://github.com/tami1A84/emoji) |
 
 ## サイト
 
