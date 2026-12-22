@@ -27,7 +27,7 @@ python3 scripts/build-icons.py  # アイコンを書き出し直す（Pillow と
 ## ブランドガイド
 
 `.ghost/` にあります（[ghost](https://github.com/block/ghost)）。AGENTS.md を参照してください。
-8つのアプリの中で同じにする見た目と操作感は `.ghost/foundation.system.md` と `.ghost/materials/system-tokens.css`、見本は `.ghost/materials/system.screens.html` です。
+新しい4つのアプリを家族に入れるときの決まりは `.ghost/foundation.newapps.md` です。
 
 ## ライセンス
 
