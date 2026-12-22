@@ -17,6 +17,7 @@ Appleの「アプリ」のページの流れを、8つのアプリに合わせ�
 - 帯は上から：上部のバー、ヒーロー、ギャラリー「つながる。話す。受け取る。整える。並べる。しまう。招く。つくる。」、共通のこと「どれも、同じしくみで。」、フッター。まだ開けないアプリがあるときだけ、共通のことの下に「これから。」の帯を置く。
 - 「これから」の帯は、ギャラリーと同じタイル。主ボタンの代わりに「準備中」（`--label-secondary`）。共通のことの帯より下に置き、「どれも」が開けるアプリだけを指すようにする。
 - ヒーローのアイコンは、ページ内のそのアプリのタイル（`#contact` など）へのリンク。
+- ギャラリーは2つ：はじめの4つ（連絡先・メッセージ・ポスト・リレー）の列と、その下にあとの4つ（カレンダー・写真・招待状・絵文字）の列。1つのギャラリーに8つを並べない（オーナーの指示、2026-12-22）。
 - タイルの `id` は `contact`・`message`・`post`・`relay`・`calendar`・`photos`・`invitation`・`emoji`。「これから」の帯は `id="next"`。
 - 上部のバーのリンクは、開けるアプリの名前（あれば「これから」も）。
 - 共通のことの項目は、記号（線の絵、`--tint`）、名前、一言の3つだけ。
@@ -37,8 +38,9 @@ Appleの「アプリ」のページの流れを、8つのアプリに合わせ�
     <h2 class="section-title">つながる。話す。受け取る。整える。並べる。しまう。招く。つくる。</h2>
     <ul class="gallery">
       <li class="tile tile--contact" id="contact"><!-- アイコン／h3 名前／一言／開く・ソース --></li>
-      <!-- message, post, relay, calendar, photos, invitation, emoji の順 -->
+      <!-- message, post, relay の順 -->
     </ul>
+    <ul class="gallery"><!-- calendar, photos, invitation, emoji の順 --></ul>
   </section>
   <section class="shared">
     <h2 class="section-title">どれも、同じしくみで。</h2>
