@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>@twig</title>
-  <meta name="description" content="ノスターは広大だわ。連絡先、メッセージ、ポスト、リレー、カレンダー、写真、招待状、絵文字。">
+  <meta name="description" content="ノスターは広大だわ。連絡先、メッセージ、ポスト、リレー、カレンダー、写真、招待状、絵文字。そして、声で話しかけるゴースト。">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
@@ -42,6 +42,7 @@
           <li><a href="#photos">写真</a></li>
           <li><a href="#invitation">招待状</a></li>
           <li><a href="#emoji">絵文字</a></li>
+          <li><a href="#ghost">ゴースト</a></li>
         </ul>
       </nav>
     </div>
@@ -123,6 +124,17 @@
       </ul>
     </section>
 
+    <section class="voice" id="ghost" aria-labelledby="voice-title">
+      <div class="voice__inner">
+        <h2 id="voice-title" class="voice__word">ひと声。</h2>
+        <span class="voice__line" aria-hidden="true"></span>
+        <img class="voice__icon" src="assets/icons/ghost-512.webp" srcset="assets/icons/ghost-256.webp 256w, assets/icons/ghost-512.webp 512w" sizes="10rem" width="512" height="512" alt="" loading="lazy" decoding="async">
+        <h3 class="voice__name">ゴースト</h3>
+        <p class="voice__text">8つのアプリに、声で話しかける。</p>
+        <p class="tile__actions"><a class="button" href="https://ghost.atwig.xyz/" aria-label="ゴーストを開く">開く</a><a class="link" href="https://github.com/tami1A84/ghost" aria-label="ゴーストのソース">ソース</a></p>
+      </div>
+    </section>
+
     <section class="shared" aria-labelledby="shared-title">
       <h2 id="shared-title" class="section-title">どれも、同じしくみで。</h2>
       <ul class="features">
@@ -156,6 +168,7 @@
         <li><a href="https://github.com/tami1A84/photo">写真</a></li>
         <li><a href="https://github.com/tami1A84/invitation">招待状</a></li>
         <li><a href="https://github.com/tami1A84/emoji">絵文字</a></li>
+        <li><a href="https://github.com/tami1A84/ghost">ゴースト</a></li>
         <li><a href="https://github.com/tami1A84/-twig">@twig</a></li>
       </ul>
       <p>The Unlicense</p>

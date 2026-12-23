@@ -19,6 +19,7 @@ SRC = ROOT / '.ghost' / 'materials' / 'icons'
 OUT = ROOT / 'assets' / 'icons'
 APPS = ['contact', 'message', 'post', 'relay',
         'calendar', 'photos', 'invitation', 'emoji']  # 並び順は foundation.family
+VOICE = 'ghost'  # ゴースト：8つを声で動かす。ギャラリーには入れず、専用の帯に置く（foundation.family）
 SITE_ICON = ROOT / '.ghost' / 'materials' / 'twig-icon.jpg'  # サイト自身のアイコンの元の絵（粘土の小枝、foundation.icons）
 SITE_ICON_TILE = (280, 280, 744, 744)   # 元の絵（1024×1024）の中の、粘土の板の内側。角丸はOSが付ける
 SITE_ICON_SMALL = (300, 300, 724, 724)  # ファビコン用。小さくても枝が読めるよう、板の縁を落とす
@@ -87,7 +88,7 @@ def og_image(icons: dict) -> Image.Image:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     icons = {name: cut_out(SRC / f'{name}.jpg') for name in APPS}
-    for name, im in icons.items():
+    for name, im in {**icons, VOICE: cut_out(SRC / f'{VOICE}.jpg')}.items():
         for s in SIZES:
             im.resize((s, s), Image.LANCZOS).save(OUT / f'{name}-{s}.webp', 'WEBP', quality=88, method=6)
     site_icon(180).save(ROOT / 'apple-touch-icon.png', optimize=True)

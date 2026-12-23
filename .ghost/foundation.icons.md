@@ -9,6 +9,7 @@ materials:
   - .ghost/materials/icons/photos.jpg
   - .ghost/materials/icons/invitation.jpg
   - .ghost/materials/icons/emoji.jpg
+  - .ghost/materials/icons/ghost.jpg
   - .ghost/materials/twig-icon.jpg
   - scripts/build-icons.py
 ---
@@ -21,6 +22,7 @@ materials:
 ## Rules
 
 - 元の絵（1024×1024）は描き直さない、色を変えない。各アプリで元の絵が変わったら、`.ghost/materials/icons/` に入れ直して `scripts/build-icons.py` を実行する。
+- ゴーストのアイコンも同じ書き出し方（`ghost-256.webp`・`-512.webp`）。ヒーローと共有したときの画像は8つのまま、ゴーストは帯にだけ置く。
 - サイトで使うのは書き出した `assets/icons/<app>-256.webp` と `-512.webp` だけ。`srcset` で両方を渡す。
 - 角丸の枠、縁取り、背景の板を足さない。透明の地のまま置く（粘土の形がそのまま輪郭）。
 - アイコンには `alt=""`。名前はすぐ横の文字で伝える。
