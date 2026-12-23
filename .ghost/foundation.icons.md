@@ -11,6 +11,7 @@ materials:
   - .ghost/materials/icons/emoji.jpg
   - .ghost/materials/icons/ghost.jpg
   - .ghost/materials/twig-icon.jpg
+  - .ghost/materials/twig-icon-square.jpg
   - scripts/build-icons.py
 ---
 
@@ -26,8 +27,8 @@ materials:
 - サイトで使うのは書き出した `assets/icons/<app>-256.webp` と `-512.webp` だけ。`srcset` で両方を渡す。
 - 角丸の枠、縁取り、背景の板を足さない。透明の地のまま置く（粘土の形がそのまま輪郭）。
 - アイコンには `alt=""`。名前はすぐ横の文字で伝える。
-- サイト自身のアイコン（`apple-touch-icon.png`、マニフェストのアイコン）は、粘土の小枝の絵（`.ghost/materials/twig-icon.jpg`、オーナーから受け取った絵、2026-12-22）の板の内側を正方形に切ったもの。透過せず、角丸は付けない（OSが付ける）。
-- タブのアイコン（`favicon.png`）は、小さくても枝が読めるよう板の縁を落として切り、角を丸く透かす（タブには角丸が付かないため）。
+- サイト自身のアイコン（`apple-touch-icon.png`、マニフェストのアイコン）は、粘土の小枝の絵（`.ghost/materials/twig-icon.jpg`、オーナーから受け取った絵、2026-12-22）の板の内側を取り、生成りの粘土を端まで延ばした正方形（`.ghost/materials/twig-icon-square.jpg`）から書き出す。白い地や板の縁を残さない（オーナーの依頼、2026-12-23）。透過せず、角丸は付けない（OSが付ける）。
+- タブのアイコン（`favicon.png`）は、同じ正方形のまわりを少し落とし、角を丸く透かす（タブには角丸が付かないため）。
 
 ## Never
 

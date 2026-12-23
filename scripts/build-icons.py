@@ -22,9 +22,10 @@ OUT = ROOT / 'assets' / 'icons'
 APPS = ['contact', 'message', 'post', 'relay',
         'calendar', 'photos', 'invitation', 'emoji']  # 並び順は foundation.family
 VOICE = 'ghost'  # ゴースト：8つを声で動かす。ギャラリーには入れず、専用の帯に置く（foundation.family）
-SITE_ICON = ROOT / '.ghost' / 'materials' / 'twig-icon.jpg'  # サイト自身のアイコンの元の絵（粘土の小枝、foundation.icons）
-SITE_ICON_TILE = (280, 280, 744, 744)   # 元の絵（1024×1024）の中の、粘土の板の内側。角丸はOSが付ける
-SITE_ICON_SMALL = (300, 300, 724, 724)  # ファビコン用。小さくても枝が読めるよう、板の縁を落とす
+# サイト自身のアイコン：粘土の小枝の絵（.ghost/materials/twig-icon.jpg、foundation.icons）の板の内側を取り、
+# 生成りの粘土を端まで延ばした正方形。白い地や板の縁を残さない（オーナーの依頼、2026-12-23）
+SITE_ICON = ROOT / '.ghost' / 'materials' / 'twig-icon-square.jpg'
+SITE_ICON_SMALL = (31, 31, 993, 993)  # ファビコン用。小さくても枝が読めるよう、まわりを少し落とす
 SIZES = [256, 512]
 
 
@@ -57,12 +58,12 @@ def cut_out(path: Path, shadow: bool = True) -> Image.Image:
 
 
 def site_icon(size: int) -> Image.Image:
-    """サイトのアイコン：粘土の小枝の板の内側を正方形に切る。透過しない（角丸はOSが付ける）。"""
-    return Image.open(SITE_ICON).convert('RGB').crop(SITE_ICON_TILE).resize((size, size), Image.LANCZOS)
+    """サイトのアイコン：端まで粘土の正方形を縮める。透過しない（角丸はOSが付ける）。"""
+    return Image.open(SITE_ICON).convert('RGB').resize((size, size), Image.LANCZOS)
 
 
 def favicon(size: int) -> Image.Image:
-    """タブのアイコン：板の縁を落として枝を大きくし、角を丸く透かす（タブには角丸が付かないため）。"""
+    """タブのアイコン：まわりを少し落として枝を大きくし、角を丸く透かす（タブには角丸が付かないため）。"""
     big = size * 8
     im = Image.open(SITE_ICON).convert('RGB').crop(SITE_ICON_SMALL).resize((big, big), Image.LANCZOS).convert('RGBA')
     mask = Image.new('L', (big, big), 0)
