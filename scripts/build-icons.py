@@ -26,20 +26,27 @@ SITE_ICON_SMALL = (300, 300, 724, 724)  # ファビコン用。小さくても�
 SIZES = [256, 512]
 
 
-def cut_out(path: Path) -> Image.Image:
-    """白い地を透明にする。粘土は不透明のまま、影は半透明の灰色として残す。"""
+def cut_out(path: Path, shadow: bool = True) -> Image.Image:
+    """白い地を透明にする。粘土は不透明のまま、影は半透明の灰色として残す。
+
+    shadow=False は黒い地に置く絵（ゴーストの帯）用。灰色の影は黒の上で白っぽく浮くので落とし、
+    白い地がにじんだ縁も1段多く削る。
+    """
     a = np.asarray(Image.open(path).convert('RGB')).astype(np.float32)
     mn = a.min(2)
     sat = a.max(2) - mn
-    core = Image.fromarray((((sat >= 12) | (mn < 150)) * 255).astype(np.uint8))
+    # 影なしでは、色のない暗い所（板の下の影）を粘土に数えない
+    core = Image.fromarray((((sat >= 12) | ((mn < 150) & shadow)) * 255).astype(np.uint8))
     core = core.filter(ImageFilter.MedianFilter(5))
     w, h = core.size
     for xy in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]:
         if core.getpixel(xy) == 0:
             ImageDraw.floodfill(core, xy, 128)
     obj = Image.fromarray(((np.asarray(core) != 128) * 255).astype(np.uint8))
-    obj = obj.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
+    obj = obj.filter(ImageFilter.MinFilter(3 if shadow else 7)).filter(ImageFilter.GaussianBlur(1.2))
     k = np.asarray(obj).astype(np.float32)[..., None] / 255
+    if not shadow:
+        return Image.fromarray(np.dstack([a, k[..., 0] * 255]).astype(np.uint8), 'RGBA')
     shadow_a = np.clip((255 - mn) / 255 * 1.15 - 0.02, 0, 1)
     gray = np.clip(255 - (255 - a.mean(2)) / np.maximum(shadow_a, 1e-3), 0, 255)
     rgb = a * k + np.stack([gray] * 3, 2) * (1 - k)
@@ -88,7 +95,7 @@ def og_image(icons: dict) -> Image.Image:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     icons = {name: cut_out(SRC / f'{name}.jpg') for name in APPS}
-    for name, im in {**icons, VOICE: cut_out(SRC / f'{VOICE}.jpg')}.items():
+    for name, im in {**icons, VOICE: cut_out(SRC / f'{VOICE}.jpg', shadow=False)}.items():
         for s in SIZES:
             im.resize((s, s), Image.LANCZOS).save(OUT / f'{name}-{s}.webp', 'WEBP', quality=88, method=6)
     site_icon(180).save(ROOT / 'apple-touch-icon.png', optimize=True)

@@ -90,7 +90,7 @@ a:focus-visible {
   padding-inline: var(--inset);
 }
 .nav__mark { font: var(--text-mark-nav); }
-.nav__links { display: none; gap: var(--gap-xl); }
+.nav__links { display: none; gap: var(--gap-md); }
 .nav__links a {
   display: inline-flex;
   align-items: center;
@@ -100,8 +100,13 @@ a:focus-visible {
   opacity: 0.8;
 }
 .nav__links a:active { opacity: 0.5; }
-@media (min-width: 600px) {
+/* 名前9つ（約31字）が1行に入る幅から出す。734px では字の幅が約430px、間12px×8、
+   ワードマークと余白を足して約650px。広い画面では間を広げる */
+@media (min-width: 734px) {
   .nav__links { display: flex; }
+}
+@media (min-width: 1068px) {
+  .nav__links { gap: var(--gap-xl); }
 }
 
 /* ── ヒーロー：白い地に、ワードマークと8つのアイコン（4つずつ2段） ─────────── */
