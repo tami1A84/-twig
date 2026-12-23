@@ -16,6 +16,7 @@ npx @design-intelligence/ghost pull <当てはまるID…>
 
 - トークンの出どころは `assets/tokens.css` だけです。色・角丸・余白・時間を直接書かないでください。
 - アプリのアイコンは `.ghost/materials/icons/` の元の絵から `python3 scripts/build-icons.py` で書き出します。描き直さないでください。
+- CSS・アイコン・共有画像を変えたら、必ず `python3 scripts/stamp-assets.py` を実行して、`index.html` と `manifest.webmanifest` の `?v=` を付けなおしてください（`build-icons.py` は最後に自分で実行します）。`/assets` は1日キャッシュされるので、忘れると前に来た人には新しいHTMLと古いCSSが組み合わさって崩れて見えます（2026-12-23に起きた）。`python3 scripts/stamp-assets.py --check` で確かめられます。CIでも同じ確認をします。
 - アプリの中の画面のことは、各アプリのリポジトリの `.ghost/` が決めます。このリポジトリのガイドで上書きしないでください。
 - 変更したら `npx @design-intelligence/ghost validate` と
   `npx @design-intelligence/ghost review --base "$(git merge-base origin/main HEAD)"` を実行してください。

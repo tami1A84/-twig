@@ -9,6 +9,8 @@
 
 必要なもの：Pillow と NumPy。
 """
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -103,6 +105,8 @@ def main() -> None:
     site_icon(512).save(OUT / 'twig-512.png', optimize=True)
     favicon(32).save(ROOT / 'favicon.png', optimize=True)
     og_image(icons).save(ROOT / 'assets' / 'og.jpg', 'JPEG', quality=86, optimize=True, progressive=True)
+    # 絵が変わったら、ページが読む URL の ?v= も変える（前に来た人に古い絵を見せない）
+    subprocess.run([sys.executable, str(ROOT / 'scripts' / 'stamp-assets.py')], check=True)
 
 
 if __name__ == '__main__':
