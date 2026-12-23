@@ -13,6 +13,14 @@
   --glass-fallback: light-dark(#FFFFFF, #000000);
   --glass-filter: saturate(180%) blur(20px);
 
+  /* ── ゴーストの帯。ゴーストの舞台（黒い地、中央の深い青緑、1本の白い線）から。この帯の中だけ ── */
+  --stage-bg: #000000;
+  --stage-glow: radial-gradient(ellipse 60% 70% at 50% 55%, #071E26 0%, #031118 45%, #000000 85%);
+  --stage-label: #FFFFFF;
+  --stage-label-secondary: #A9B3B7;   /* 黒の上で9.5:1 */
+  --stage-line: rgba(255, 255, 255, 0.7);
+  --stage-edge: rgba(255, 255, 255, 0.14); /* ダークのとき、黒い地との境 */
+
   /* ── 文字 ─────────────────────────── */
   --label: light-dark(#111418, #F5F5F7);          /* 紙・白・洗い色の上で14:1以上 */
   --label-secondary: light-dark(#575E66, #A1A1AA);/* 一言、タグライン。--bg-alt の上で5.9:1 */
@@ -74,6 +82,8 @@
   --icon-hero: clamp(3.5rem, 19vw, 8.5rem);    /* ヒーローの4つのアイコン（狭い画面では列に合わせて縮む） */
   --icon-tile: clamp(8rem, 40vw, 11rem);       /* タイルのアイコン */
   --icon-nav: 22px;
+  --icon-voice: clamp(7rem, 32vw, 10rem);    /* ゴーストの帯のアイコン */
+  --stage-line-length: clamp(40px, 8vw, 72px); /* ゴーストの帯の縦の線 */
   --glyph: 28px;                               /* 共通の項目の線の記号 */
   --glyph-stroke: 1.75;
   --tile-width: min(82vw, 21rem);

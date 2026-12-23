@@ -12,6 +12,7 @@
 | 写真 | [tami1A84/photo](https://github.com/tami1A84/photo) |
 | 招待状 | [tami1A84/invitation](https://github.com/tami1A84/invitation) |
 | 絵文字 | [tami1A84/emoji](https://github.com/tami1A84/emoji) |
+| ゴースト | [tami1A84/ghost](https://github.com/tami1A84/ghost) |
 
 ## サイト
 
